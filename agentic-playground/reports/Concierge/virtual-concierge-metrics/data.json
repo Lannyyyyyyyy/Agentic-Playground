@@ -1,0 +1,23 @@
+{
+  "_sanitized": "Data payload removed for public clone (2026-07-26 refresh). Schema preserved below.",
+  "top_level_keys": [
+    "report_date",
+    "generated_utc",
+    "day_min",
+    "day_max",
+    "days",
+    "sites",
+    "presets",
+    "metrics",
+    "targets",
+    "sas_markers",
+    "sqs_markers",
+    "components",
+    "transfers",
+    "markers",
+    "handoff",
+    "window_handled",
+    "phone_sets",
+    "itt"
+  ]
+}

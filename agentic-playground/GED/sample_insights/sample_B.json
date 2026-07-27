@@ -1,0 +1,54 @@
+{
+  "_synthetic": "Fabricated demonstration data. Not a real customer.",
+  "headline": "You went from owing $6,500 in 2024 to owing $28,000 in 2025. The biggest reason: you realized more in capital gains (investment profits).",
+  "outcome": {
+    "2024": { "amount": -6500, "label": "owe" },
+    "2025": { "amount": -28000, "label": "owe" },
+    "change": -21500
+  },
+  "life_events": {},
+  "filing_status": { "2024": "Single", "2025": "Single", "changed": false },
+  "income": {
+    "total": { "2024": 150000, "2025": 250000, "change": 100000 },
+    "taxable": { "2024": 135000, "2025": 235000, "change": 100000 }
+  },
+  "deduction": {
+    "2024": "standard", "2025": "standard", "2024_amount": 14600, "2025_amount": 15000,
+    "explanation": "You took the standard deduction both years - the standard amount rose from $14,600 to $15,000 with inflation."
+  },
+  "credits_applied": {
+    "2024": {}, "2025": {},
+    "explanation": "You didn't claim any tax credits in either year."
+  },
+  "what_changed": {
+    "factors": [
+      { "what_happened": "You realized more in capital gains (investment profits)",
+        "detail": "Your capital gains went from $35,000 to $120,000. Long-term gains are taxed at lower rates (0%, 15%, or 20%) than regular income, but more gains still means more tax - about $12,750 more here.",
+        "impact_on_refund": -12750 },
+      { "what_happened": "Your investment income became subject to the 3.8% net investment income tax",
+        "detail": "The Net Investment Income Tax adds 3.8% on investment income once your total income passes $200,000 (single). This limit is fixed by law and does not rise with inflation. It added about $1,900.",
+        "impact_on_refund": -1900 },
+      { "what_happened": "Your regular income rose, adding income tax",
+        "detail": "Your taxable income (excluding gains) rose, adding about $3,100 of tax at your 24% top bracket.",
+        "impact_on_refund": -3100 },
+      { "what_happened": "Part of your capital gains were likely short-term, taxed at higher regular rates",
+        "detail": "Short-term gains (assets held a year or less) are taxed at your regular income rates, not the lower long-term rates. A difference between our estimate and the filed tax points to a meaningful short-term component. Your Schedule D has the exact breakdown.",
+        "impact_on_refund": -4000 },
+      { "what_happened": "You had slightly more tax withheld",
+        "detail": "Withholding rose modestly, partly offsetting the larger bill.",
+        "impact_on_refund": 250 }
+    ],
+    "actual_refund_change": -21500,
+    "sums_to_actual": true
+  },
+  "tax_mechanics": {
+    "2024": { "ordinary_income_tax": 17400, "capital_gains_tax": 5250, "self_employment_tax": 0, "additional_medicare_tax": 0, "niit": 0, "other_taxes": 0 },
+    "2025": { "ordinary_income_tax": 20500, "capital_gains_tax": 18000, "self_employment_tax": 0, "additional_medicare_tax": 0, "niit": 1900, "other_taxes": 0 },
+    "total_tax": { "2024": 25050, "2025": 51400, "change": 26350 }
+  },
+  "law_context": [
+    "The standard deduction for Single rose from $14,600 to $15,000 (inflation).",
+    "All federal tax brackets widened about 2.7% for inflation from 2024 to 2025.",
+    "The high-earner surtaxes - the 0.9% Additional Medicare Tax and the 3.8% Net Investment Income Tax - kick in at $200,000 (single) / $250,000 (joint). These limits are fixed by law and do NOT rise with inflation, so rising income can newly trigger them."
+  ]
+}

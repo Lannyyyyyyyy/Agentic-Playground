@@ -1,0 +1,93 @@
+# Google Docs/Slides/Sheets to sync for Layer 3 business context
+# Synced daily by ae-context-sync scheduled task
+# Add/remove sources here — the sync task reads this file
+
+# Tier 1: Primary — sync daily, extract key facts
+primary:
+  - id: "<REDACTED_GDOC_ID>"
+    name: "Activate Experts Exec Dash TY25 (STO Scorecard)"
+    type: spreadsheet
+    owner: <REDACTED>
+    feeds: program context, pathway attribution, concierge section metrics
+    sheets_to_read:
+      - "Assisted Growth - Activate Experts"  # gid=<REDACTED_ID> — master scorecard
+      - "GCC Concierge"                       # gid=<REDACTED_ID> — per-store call data
+
+  - id: "<REDACTED_GDOC_ID>"
+    name: "AE Concierge E2E (Evergreen)"
+    type: presentation
+    owner: <REDACTED> O'Connor
+    feeds: program strategy, concierge E2E flow, key decisions
+
+  - id: "<REDACTED_GDOC_ID>"
+    name: "FY26 TOF Growth / AE Status Evergreen"
+    type: document
+    owner: <REDACTED> O'Connor
+    feeds: top-of-funnel growth strategy, AE program status
+
+  - id: "<REDACTED_GDOC_ID>"
+    name: "Virtual Concierge Metrics"
+    type: spreadsheet
+    owner: <REDACTED>
+    feeds: concierge operational metrics, staffing data
+
+  - id: "<REDACTED_GDOC_ID>"
+    name: "TY25 AE Centralized Experimentation Review (CER) Evergreen"
+    type: presentation
+    owner: <REDACTED>
+    feeds: experiment results, test outcomes, latest business context
+
+  - id: "<REDACTED_GDOC_ID>"
+    name: "Summary: Concierge Post Peak Retro TY25"
+    type: presentation
+    feeds: TY25 EOS retro, post-peak learnings, what worked and what didn't
+
+# Tier 2: Monitor — sync weekly, check for updates
+monitor:
+
+  - id: "<REDACTED_GDOC_ID>"
+    name: "AE Off Season / Year Round Evergreen"
+    type: presentation
+    owner: <REDACTED> <REDACTED>
+    feeds: off-season strategy, year-round program plans
+
+  - id: "<REDACTED_GDOC_ID>"
+    name: "Virtual Concierge Program Performance Overview"
+    type: presentation
+    owner: <REDACTED>
+    feeds: program performance summary
+
+  - id: "<REDACTED_GDOC_ID>"
+    name: "Activate Experts - ICS DS&A Metrics SOT"
+    type: spreadsheet
+    owner: <REDACTED> <REDACTED>
+    feeds: metrics source of truth, DS&A definitions
+
+  - id: "<REDACTED_GDOC_ID>"
+    name: "TY25 Concierge Performance Data Insights"
+    type: spreadsheet
+    owner: <USER>
+    feeds: performance analysis, data insights
+
+  - id: "<REDACTED_GDOC_ID>"
+    name: "Concierge Lead Tracker"
+    type: spreadsheet
+    owner: <REDACTED> O'Connor
+    feeds: lead pipeline, conversion tracking
+
+  - id: "<REDACTED_GDOC_ID>"
+    name: "FY26 AE Concierge Capacity Planning"
+    type: spreadsheet
+    owner: <REDACTED>
+    feeds: capacity planning, staffing targets
+
+  - id: "<REDACTED_GDOC_ID>"
+    name: "Concierge Unit Economics"
+    type: spreadsheet
+    owner: <REDACTED>
+    feeds: unit economics, cost per acquisition
+
+  - id: "<REDACTED_GDOC_ID>"
+    name: "Concierge CI Ideas Consolidated"
+    type: document
+    feeds: continuous improvement backlog, prioritized concierge ideas

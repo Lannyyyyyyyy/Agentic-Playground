@@ -1,0 +1,12 @@
+{
+  "banner": "Illustrative, pseudonymized examples generated from SYNTHETIC data for demonstration. Not real customer returns.",
+  "footer": "Tax YoY Insight Agent - prototype - explains year-over-year refund/balance-due changes from filed tax data + IRS inflation adjustments.",
+  "customers": [
+    { "id": "sample_A", "letter": "A", "title": "New baby -> Child Tax Credit",
+      "blurb": "A growing family whose new dependent unlocked the Child Tax Credit." },
+    { "id": "sample_B", "letter": "B", "title": "Big investment year",
+      "blurb": "An investor with a jump in capital gains - and the high-earner surtaxes." },
+    { "id": "sample_C", "letter": "C", "title": "Self-employment wind-down",
+      "blurb": "A self-employed filer whose business income (and SE tax) fell." }
+  ]
+}

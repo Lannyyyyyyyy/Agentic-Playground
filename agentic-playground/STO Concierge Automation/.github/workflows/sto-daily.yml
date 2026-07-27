@@ -1,0 +1,37 @@
+name: TY25 STO Daily
+
+on:
+  schedule:
+    # 9:00 AM PDT = 16:00 UTC (Mar–Nov)
+    # 9:00 AM PST = 17:00 UTC (Nov–Mar)
+    # Using 16:00 UTC; adjust to 17:00 after daylight saving ends in November
+    - cron: '0 16 * * *'
+  workflow_dispatch: {}  # Manual trigger from GitHub UI
+
+jobs:
+
+  # Required by Intuit IBP policy (ValidationJobAtTheRootRule)
+  validation:
+    uses: actions-intuit/ibp-wf/.github/workflows/validation.yml@v1
+
+  run:
+    needs: validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r "STO Concierge Automation/requirements.txt"
+
+      - name: Run STO daily script
+        env:
+          DATABRICKS_TOKEN: ${{ vars.DATABRICKS_TOKEN }}
+          GOOGLE_SA_JSON: ${{ vars.GOOGLE_SA_JSON }}
+        run: python "STO Concierge Automation/scripts/run.py"

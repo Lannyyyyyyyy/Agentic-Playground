@@ -1,0 +1,7 @@
+WITH conc_login AS (SELECT DISTINCT corp_login FROM <REDACTED_TABLE> WHERE current_row_ind='Y' AND access_rule IN ('CTG Concierge Agent Tier 1','CTG Alt Source Concierge Agent Tier 1','CTG Concierge Manager Manager')),
+sqs_base AS (SELECT DATE(s.Call_date) AS reporting_date, s.greeting_numerator,s.greeting_denominator,s.introduction_numerator,s.introduction_denominator,s.customer_name_numerator,s.customer_name_denominator,s.disconnect_numerator,s.disconnect_denominator,s.avoidance_numerator,s.avoidance_denominator,s.escalation_numerator,s.escalation_denominator,s.empathy_numerator,s.empathy_denominator,s.expectation_numerator,s.expectation_denominator,s.ownership_numerator,s.ownership_denominator
+  FROM <REDACTED_TABLE> s INNER JOIN conc_login c ON s.leg_agent = c.corp_login
+  WHERE DATE(s.Call_date) >= DATE'2025-11-15' AND DATE(s.Call_date) < current_date())
+SELECT reporting_date, 'SQS' AS framework, marker, SUM(num) AS numer, SUM(den) AS denom
+FROM sqs_base LATERAL VIEW stack(9,'greeting',greeting_numerator,greeting_denominator,'introduction',introduction_numerator,introduction_denominator,'customer_name',customer_name_numerator,customer_name_denominator,'disconnect',disconnect_numerator,disconnect_denominator,'avoidance',avoidance_numerator,avoidance_denominator,'escalation',escalation_numerator,escalation_denominator,'empathy',empathy_numerator,empathy_denominator,'expectation',expectation_numerator,expectation_denominator,'ownership',ownership_numerator,ownership_denominator) t AS marker, num, den
+GROUP BY reporting_date, marker

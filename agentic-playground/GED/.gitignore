@@ -1,0 +1,21 @@
+<LINE REDACTED FOR PUBLIC CLONE>
+# Only synthetic sample data + sanitized code/config belong in this repo.
+
+# Your real cohort + pulled returns + per-customer output
+cohort_auth_ids.txt
+data/
+output/
+
+# Legacy/local naming
+insights_real/
+config.local.json
+*_real.json
+
+# Python noise
+__pycache__/
+*.pyc
+
+# Real TaxML return files (PII) — never commit
+*-tax-return.json
+*tax-return*.xml
+real_*.csv

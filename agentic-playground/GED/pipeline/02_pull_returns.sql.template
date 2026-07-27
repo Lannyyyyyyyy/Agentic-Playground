@@ -1,0 +1,33 @@
+-- Pull full TY24 + TY25 TaxML detail for a cohort. TEMPLATE: __AUTH_IDS__ is
+-- replaced at run time with a comma-separated auth_id list from your (gitignored)
+-- cohort file. No customer IDs are committed to source control.
+SELECT
+  auth_id, tax_year, filing_status, resident_state,
+  num_exemptions, num_dependents, age_dependent_min, age_dependent_max,
+  -- income
+  amount_total_income, agi, amount_taxable_income,
+  amount_salaries_and_wages, amount_taxable_interest, amount_ordinary_dividends,
+  amount_capital_gain, amount_business_income, amount_taxable_pension,
+  amount_taxable_ira, amount_taxable_social_sec, amount_unemployment,
+  -- deductions
+  amount_total_deductions, num_scha,
+  amount_mortgage_interest, amount_state_local_tax, amount_real_estate_tax,
+  amount_ira_deduction, amount_student_loan_interest_deduction,
+  -- tax + mechanics
+  amount_total_tax, amount_amt, amount_self_employment_tax, amount_other_taxes,
+  amount_unreported_ss_medicare_tax, amount_deductible_self_employment_tax,
+  -- credits (all)
+  amount_total_credits, amount_child_tax_credit, amount_additional_child_tax_credit,
+  amount_eitc, amount_child_care_credit, amount_education_credit,
+  amount_retirement_savings_credit, amount_foreign_tax_credit,
+  amount_residential_energy_credit, premium_tax_credit, advanced_premium_tax_credit,
+  amount_other_credits, education_expenses_american_opportunity_credit,
+  education_expenses_lifetime_learning_credit,
+  -- payments / outcome
+  amount_total_payments, amount_estimated_tax, amount_refund,
+  -- schedule footprint
+  num_w2, num_schb, num_schc, num_schd, num_sche
+FROM <REDACTED_TABLE>
+WHERE tax_year IN (2024, 2025)
+  AND auth_id IN (__AUTH_IDS__)
+ORDER BY auth_id, tax_year

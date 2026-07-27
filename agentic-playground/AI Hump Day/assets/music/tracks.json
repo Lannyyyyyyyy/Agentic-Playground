@@ -1,0 +1,29 @@
+{
+  "description": "Royalty-free instrumental tracks for the Welcome+Meme phase of AI Hump Day. All tracks are no-vocals, mid-tempo, hype-but-chill.",
+  "tracks": [
+    {
+      "title": "Chill Coffee",
+      "artist": "FreeMusicForVideo",
+      "source": "Pixabay",
+      "license": "Pixabay Content License",
+      "file": "chill-coffee.mp3",
+      "mood": "lofi · cozy · warm"
+    },
+    {
+      "title": "Airport Lounge",
+      "artist": "<REDACTED> MacLeod",
+      "source": "Incompetech (incompetech.com)",
+      "license": "CC-BY 4.0 — credit: <REDACTED> MacLeod",
+      "file": "airport-lounge.mp3",
+      "mood": "jazz · sophisticated · open"
+    },
+    {
+      "title": "Bossa Antigua",
+      "artist": "<REDACTED> MacLeod",
+      "source": "Incompetech (incompetech.com)",
+      "license": "CC-BY 4.0 — credit: <REDACTED> MacLeod",
+      "file": "bossa-antigua.mp3",
+      "mood": "bossa nova · upbeat · cafe"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+name: Daily AE Concierge KPI Digest
+
+# This file must live at the repository ROOT .github/workflows/ — GitHub Actions
+# does not register workflows nested inside project subfolders. The 2026-04-08
+# repo reorg moved it into "Concierge KPI Automation/.github/workflows/", which
+# silently deregistered it (zero runs ever fired). Restored to root 2026-06-11.
+#
+# Credentials: Intuit's pre-receive validation (NoGitHubSecretsRule) BANS the
+# `secrets` context in workflows — IDPS is the sanctioned store, repo *variables*
+# are the only native alternative (plaintext; fine for nothing more sensitive
+# than a scoped Slack bot token, NOT for a Databricks PAT). Until credentials
+# are provisioned, scheduled runs no-op green (guard below). Setup instructions:
+# "Concierge KPI Automation/README.md" → Setup → GitHub Actions digest.
+
+on:
+  schedule:
+    # 9:05 AM PT = 16:05 UTC (PDT) / 17:05 UTC (PST). Adjust in November for PST.
+    # Daily including weekends — concierge hours of operation are 7 days, and the
+    # local fallback (9:15 AM PT) expects a server-side attempt to have gone first.
+    - cron: '5 16 * * *'
+  workflow_dispatch: {}  # Manual trigger for testing
+
+jobs:
+
+  # Required by Intuit IBP policy (ValidationJobAtTheRootRule)
+  validation:
+    uses: actions-intuit/ibp-wf/.github/workflows/validation.yml@v1
+
+  post-digest:
+    needs: validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DATABRICKS_TOKEN: ${{ vars.DATABRICKS_TOKEN }}
+      SLACK_BOT_TOKEN: ${{ vars.SLACK_BOT_TOKEN }}
+    defaults:
+      run:
+        working-directory: Concierge KPI Automation
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Unset credentials → green no-op, so the schedule keeps firing as a
+      # heartbeat instead of failing red every day.
+      - name: Check credentials configured
+        id: creds
+        run: |
+          if [ -z "$DATABRICKS_TOKEN" ] || [ -z "$SLACK_BOT_TOKEN" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::DATABRICKS_TOKEN and/or SLACK_BOT_TOKEN are not configured — digest skipped. See 'Concierge KPI Automation/README.md' → Setup → GitHub Actions digest."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.creds.outputs.configured == 'true'
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        if: steps.creds.outputs.configured == 'true'
+        run: pip install -r scripts/requirements.txt
+
+      - name: Run daily KPI digest
+        if: steps.creds.outputs.configured == 'true'
+        env:
+          DATABRICKS_HOST: <REDACTED_INTERNAL_HOST>
+          DATABRICKS_HTTP_PATH: /sql/1.0/warehouses/8da963fd21c39bf4
+          SLACK_CHANNEL: <REDACTED_CHANNEL_ID>
+        run: python scripts/daily_kpi_digest.py
+
+      # thread_ts.txt is absent when the script skipped (digest already posted by
+      # the Databricks notebook) — hashFiles guard avoids a red "no files" upload.
+      - name: Upload thread ts artifact
+        if: steps.creds.outputs.configured == 'true' && hashFiles('Concierge KPI Automation/thread_ts.txt') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: digest-thread-ts
+          path: Concierge KPI Automation/thread_ts.txt
+          retention-days: 2

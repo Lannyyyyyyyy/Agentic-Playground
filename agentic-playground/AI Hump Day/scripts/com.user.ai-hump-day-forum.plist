@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Reverse-DNS style label; must match the filename -->
+    <key>Label</key>
+    <string>com.user.ai-hump-day-forum</string>
+
+    <!-- The script to run every 30 min -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/<USER>/Library/Application Support/ai-hump-day/run-forum-processor.sh</string>
+    </array>
+
+    <!-- Fire every 1800 seconds (30 min). launchd handles missed intervals
+         gracefully — if the Mac is asleep at fire-time, it catches up on wake. -->
+    <key>StartInterval</key>
+    <integer>1800</integer>
+
+    <!-- Run a few seconds after login too, so we don't have to wait
+         up to 30 min after a reboot for the first fire. -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- launchd captures stdout/stderr here as a final safety net,
+         though the wrapper script does its own logging. -->
+    <key>StandardOutPath</key>
+    <string>/Users/<USER>/.ai-hump-day-launchd.out</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/<USER>/.ai-hump-day-launchd.err</string>
+
+    <!-- Don't run if the Mac is on battery + battery-saver is aggressive.
+         Set to true only if you want it to fire even on battery. -->
+    <key>LowPriorityIO</key>
+    <true/>
+
+    <!-- NOTE: No WorkingDirectory set because launchd lacks Full Disk Access
+         to ~/Desktop on recent macOS. The wrapper script handles cd-ing into
+         the project. -->
+</dict>
+</plist>

@@ -1,0 +1,51 @@
+# Slack channels to scrape for Layer 3 business context
+# Synced daily by ae-context-sync scheduled task
+# Add/remove channels here — the sync task reads this file
+
+# Tier 1: Primary — scrape daily, full context extraction
+primary:
+  - id: <REDACTED_CHANNEL_ID>
+    name: "#activate-experts-lead-gen-tt-concierge"
+    purpose: Main concierge channel — KPI digest, program decisions, IVA changes, routing updates
+
+  - id: <REDACTED_CHANNEL_ID>
+    name: "#ae-data-team"
+    purpose: Data team — metric changes, table updates, SQL patterns, data issues
+
+  - id: <REDACTED_CHANNEL_ID>
+    name: "#cg-concierge-alerts"
+    purpose: Concierge operational alerts
+
+  - id: <REDACTED_CHANNEL_ID>
+    name: "#ae-concierge-forum"
+    purpose: Public channel — daily updates, alerts, deep dives, interactive Q&A (agent posts here)
+
+# Tier 2: Monitor — scrape weekly or on-demand, scan for key decisions only
+monitor:
+  - id: <REDACTED_CHANNEL_ID>
+    name: "#concierge-2nd-peak-mission-team-room"
+    purpose: Peak season war room — staffing, volume, operational decisions
+
+  - id: <REDACTED_CHANNEL_ID>
+    name: "#virtual-concierge-staffing"
+    purpose: Staffing changes — impacts handled customer volume
+
+  - id: <REDACTED_CHANNEL_ID>
+    name: "#fy26-activate-experts-vp-lt"
+    purpose: VP/leadership updates — strategy, budget, program direction
+
+  - id: <REDACTED_CHANNEL_ID>
+    name: "#concierge-sales-enablement-workgroup"
+    purpose: Sales enablement — training, script changes, process updates
+
+  - id: <REDACTED_CHANNEL_ID>
+    name: "#tmp-concierge-vep-4th-qtr-planning"
+    purpose: VEP planning — upcoming product/tooling changes
+
+  - id: <REDACTED_CHANNEL_ID>
+    name: "#crm-ae-support"
+    purpose: CRM support — lead management, outbound campaign context
+
+  - id: <REDACTED_CHANNEL_ID>
+    name: "#ae_store-queues-and-data"
+    purpose: Store-level queue data and issues

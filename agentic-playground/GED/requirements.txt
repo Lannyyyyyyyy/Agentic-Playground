@@ -1,0 +1,6 @@
+# Core pipeline: standard library only (no install needed).
+# LLM explainer LIVE backend (EXPLAINER_BACKEND=llm) needs:
+langchain-openai>=0.1
+langchain-core>=0.2
+# Set env: LLM_BASE_URL (Intuit internal Anthropic-compatible gateway), LLM_API_KEY.
+# Default backend is an offline deterministic mock — no install/network required.

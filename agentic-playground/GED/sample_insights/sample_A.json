@@ -1,0 +1,54 @@
+{
+  "_synthetic": "Fabricated demonstration data. Not a real customer.",
+  "headline": "You went from owing $4,200 in 2024 to a refund of $3,100 in 2025. The biggest reason: you qualified for the Child Tax Credit after adding a dependent.",
+  "outcome": {
+    "2024": { "amount": -4200, "label": "owe" },
+    "2025": { "amount": 3100, "label": "refund" },
+    "change": 7300
+  },
+  "life_events": { "added_dependents": 1 },
+  "filing_status": { "2024": "MarriedFilingJointly", "2025": "MarriedFilingJointly", "changed": false },
+  "income": {
+    "total": { "2024": 98000, "2025": 101500, "change": 3500 },
+    "taxable": { "2024": 68800, "2025": 71500, "change": 2700 }
+  },
+  "deduction": {
+    "2024": "standard", "2025": "standard", "2024_amount": 29200, "2025_amount": 30000,
+    "explanation": "You took the standard deduction both years. The standard amount even rose from $29,200 to $30,000 with inflation, a small automatic tax break."
+  },
+  "credits_applied": {
+    "2024": {}, "2025": { "Child Tax Credit": 2000 },
+    "explanation": "Credits on your 2025 return: Child Tax Credit ($2,000). Newly claimed this year: Child Tax Credit (reflects adding 1 dependent)."
+  },
+  "what_changed": {
+    "factors": [
+      { "what_happened": "You qualified for the Child Tax Credit after adding a dependent",
+        "detail": "Your total credits went from $0 to $2,000. Credits reduce your tax dollar-for-dollar, so gaining them boosts your refund. This lines up with adding 1 dependent, which unlocks the Child Tax Credit.",
+        "impact_on_refund": 2000 },
+      { "what_happened": "You had more tax withheld from your pay",
+        "detail": "Your withholding went from $10,600 to $14,300. Withholding is money you prepay toward your tax bill, so paying in more enlarges your refund.",
+        "impact_on_refund": 3700 },
+      { "what_happened": "Your regular income rose slightly, adding a little tax",
+        "detail": "Your taxable income rose from $68,800 to $71,500, adding about $600 of income tax (your top bracket is 12%). Inflation-widened brackets softened the increase.",
+        "impact_on_refund": -600 },
+      { "what_happened": "The standard deduction grew with inflation",
+        "detail": "The married-filing-jointly standard deduction rose $29,200 to $30,000, shielding a bit more income from tax automatically.",
+        "impact_on_refund": 200 },
+      { "what_happened": "A few smaller tax details rounded out the rest",
+        "detail": "This covers items like IRS worksheet rounding and the way deductions interact - each small on its own.",
+        "impact_on_refund": 2000 }
+    ],
+    "actual_refund_change": 7300,
+    "sums_to_actual": true
+  },
+  "tax_mechanics": {
+    "2024": { "ordinary_income_tax": 7800, "capital_gains_tax": 0, "self_employment_tax": 0, "additional_medicare_tax": 0, "niit": 0, "other_taxes": 0 },
+    "2025": { "ordinary_income_tax": 8400, "capital_gains_tax": 0, "self_employment_tax": 0, "additional_medicare_tax": 0, "niit": 0, "other_taxes": 0 },
+    "total_tax": { "2024": 7800, "2025": 6400, "change": -1400 }
+  },
+  "law_context": [
+    "The standard deduction for MarriedFilingJointly rose from $29,200 to $30,000 (inflation).",
+    "All federal tax brackets widened about 2.7% for inflation from 2024 to 2025, which slightly lowers tax on the same income.",
+    "The Child Tax Credit is $2,000 per qualifying child and begins to phase out only above $400,000 (joint), so a new dependent typically unlocks the full amount."
+  ]
+}

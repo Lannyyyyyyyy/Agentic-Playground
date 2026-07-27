@@ -1,0 +1,10 @@
+{
+  "_sanitized": "Data payload removed for public clone (2026-07-26 refresh). Schema preserved below.",
+  "top_level_keys": [
+    "_skill_template_note",
+    "meta",
+    "prd_context",
+    "actuals",
+    "assumptions"
+  ]
+}

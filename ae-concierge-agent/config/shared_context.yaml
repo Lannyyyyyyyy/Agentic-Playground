@@ -1,0 +1,92 @@
+# Shared Layer 3 Context — Cross-Install Fanout (GitHub Backend)
+#
+# Purpose: One install (writer) publishes Layer 3 context to a shared GitHub branch;
+# all other installs (readers) pull from the same branch on session start. This
+# avoids every teammate scraping Slack/GDocs independently and gives them the same
+# fresh context the writer's laptop has.
+#
+# Backend: <REDACTED_INTERNAL_HOST> / <ORG> / <TEAM_REPO> / branch: live-context
+#         path-prefix: live-context/
+#
+# Why GitHub instead of Google Drive? The Drive MCP doesn't expose a generic
+# "upload-to-folder" tool, only create_document/create_spreadsheet which always
+# land at Drive root. The gh api Contents API can write any file to any path on
+# any branch — perfect fit. Also: gh auth is already required for the agent's
+# dual-push convention, so no new credential surface for readers/writers.
+#
+# Audience scope:
+#   Internal visibility on <TEAM_REPO> — anyone with read access to the team
+#   repo on Intuit GHE. Broader than CG-DS + ICS-DS (closer to "all Intuit GHE
+#   users with team-repo access"), but still gated by GHE auth — NOT public.
+<LINE REDACTED FOR PUBLIC CLONE>
+#   operational metrics only — no per-customer PII.
+#
+# Why a separate branch and not a directory on master? master requires PR + Jira
+# PMC on every push (added 2026-05-08-ish). Daily automated publishes can't pass
+# through code review. The live-context branch is intentionally unprotected and
+# never merged back to master.
+
+shared_backend:
+  # Backend type. Currently only "github" is supported. Reserved for future
+  # alternatives if needed.
+  type: "github"
+
+  # GitHub Enterprise host (no protocol, no path).
+  host: "<REDACTED_INTERNAL_HOST>"
+
+  # owner/repo for the shared branch.
+  owner: "<ORG>"
+  repo: "<TEAM_REPO>"
+
+  # The branch carrying live context. Must NOT be the default/master branch —
+  # daily publishes should never need PR/PMC.
+  branch: "live-context"
+
+  # Subdirectory inside the branch where context lives. Keeps the branch
+  # organized (the README at this path explains the structure).
+  path_prefix: "live-context"
+
+  # role: "writer" → this install runs ae-context-sync AND publishes to the branch.
+  # role: "reader" → this install runs ae-context-fetch on session start, never publishes.
+  # role: "off"    → ignore the shared backend entirely (default for new installs until configured).
+  role: "writer"
+
+  # Audience scope label — informational only, used by ae-context-sync to stamp
+  # frontmatter on published files so readers can see the disclosure scope.
+  audience: "<ORG>/<TEAM_REPO> readers (Internal GHE)"
+
+  # Last manifest fetch timestamp (auto-managed by ae-context-fetch — readers only).
+  # Format: ISO 8601 UTC. Null until first fetch.
+  last_fetched_manifest: null
+
+  # Last manifest publish timestamp (auto-managed by ae-context-sync — writer only).
+  last_published_manifest: "2026-07-24T16:00:13Z"
+
+# SETUP — one-time, manual:
+#
+# 1. Confirm you have gh CLI authenticated to <REDACTED_INTERNAL_HOST>:
+#       gh auth status --hostname <REDACTED_INTERNAL_HOST>
+# 2. Confirm you have read access (readers) or write access (writer) to
+#    <ORG>/<TEAM_REPO>.
+# 3. The live-context branch is created already (initial commit on 2026-05-08).
+#    No setup needed for the branch itself.
+# 4. On the writer install: confirm `role: "writer"` (already set above).
+# 5. On reader installs: change `role: "writer"` → `role: "reader"`.
+# 6. The first ae-context-sync run after writer setup will create:
+#       <repo>/live-context/MANIFEST.json
+#       <repo>/live-context/slack/YYYY-MM-DD.md
+#       <repo>/live-context/gdocs/<slug>.md
+#       <repo>/live-context/findings/daily/YYYY-MM-DD.md
+#       <repo>/live-context/meetings/YYYY-MM-DD-<slug>.md
+#
+# RECOVERING FROM A BAD STATE:
+# - Delete `last_fetched_manifest` to force a full re-fetch on next session.
+# - To force a republish, delete `last_published_manifest` on the writer install.
+# - To reset the entire branch: delete files via gh api (or PR), let the writer
+#   recreate them on next sync.
+
+# DEPRECATED — Google Drive backend (used 2026-05-08 morning, abandoned same day):
+# shared_drive:
+#   folder_id: "<REDACTED_GDOC_ID>"
+# That folder still exists in <USER>'s Drive. It can be deleted or repurposed —
+# the agent no longer reads or writes to it.

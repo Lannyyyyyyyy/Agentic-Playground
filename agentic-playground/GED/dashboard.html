@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Tax Insights - Year-over-Year Refund Explainer</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#1a2233; --muted:#5b6781;
+    --line:#e4e8f1; --pos:#1a8f5a; --posbg:#e7f6ee; --neg:#c23b52; --negbg:#fdecef;
+    --accent:#2f5fe0; --chip:#eef2fb;
+    --shadow:0 1px 3px rgba(20,30,60,.06),0 8px 24px rgba(20,30,60,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  header{padding:34px 28px 18px;max-width:1080px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:-.3px}
+  .sub{color:var(--muted);font-size:14.5px;max-width:760px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px 60px}
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 24px}
+  .tab{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+       cursor:pointer;min-width:150px;flex:1 1 150px;transition:.15s;box-shadow:var(--shadow)}
+  .tab:hover{transform:translateY(-2px)}
+  .tab.active{border-color:var(--accent);box-shadow:0 0 0 2px rgba(47,95,224,.15),var(--shadow)}
+  .tab .lt{display:inline-flex;width:24px;height:24px;border-radius:7px;background:var(--accent);color:#fff;
+           font-weight:700;font-size:13px;align-items:center;justify-content:center;margin-bottom:7px}
+  .tab .tt{font-weight:650;font-size:13.5px;line-height:1.3}
+  .tab .sw{font-size:12px;margin-top:6px;font-weight:600}
+  .panel{display:none;animation:fade .25s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px;
+        margin-bottom:18px;box-shadow:var(--shadow)}
+  .hl{font-size:17px;font-weight:600;margin:0}
+  .hero{display:flex;gap:26px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .bigswing{font-size:30px;font-weight:750;letter-spacing:-.5px}
+  .yo{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .yo .box{background:var(--chip);border-radius:12px;padding:10px 16px;min-width:120px}
+  .yo .box .yr{font-size:12px;color:var(--muted);font-weight:600}
+  .yo .box .amt{font-size:19px;font-weight:700}
+  .arrow{font-size:22px;color:var(--muted)}
+  .life{margin-top:14px;background:#fff7e8;border:1px solid #f3e2bd;border-radius:12px;padding:10px 14px;font-size:14px}
+  .sec-title{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);
+             font-weight:700;margin:0 0 14px}
+  .factor{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .factor:last-child{border-bottom:none}
+  .rank{flex:none;width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;
+        font-size:13px;display:flex;align-items:center;justify-content:center}
+  .factor .body{flex:1}
+  .factor .wh{font-weight:650;font-size:15px;margin:0 0 3px}
+  .factor .dt{color:var(--muted);font-size:13.5px;margin:0}
+  .impact{flex:none;text-align:right;min-width:96px;font-weight:750;font-size:15px}
+  .impact .lab{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:2px}
+  .pos{color:var(--pos)} .neg{color:var(--neg)}
+  .bar{height:8px;border-radius:5px;margin-top:8px;background:var(--line);overflow:hidden}
+  .bar > span{display:block;height:100%}
+  .total{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:16px;
+         border-top:2px solid var(--ink);font-weight:700;font-size:16px}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr.tot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:none}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}}
+  .chip{display:inline-block;background:var(--chip);border-radius:999px;padding:4px 11px;font-size:13px;
+        margin:3px 5px 3px 0;font-weight:550}
+  .note{font-size:12.5px;color:var(--muted);margin-top:10px;font-style:italic}
+  ul.law{margin:6px 0 0;padding-left:18px}
+  ul.law li{margin-bottom:7px;font-size:13.7px;color:#42506b}
+  footer{max-width:1080px;margin:0 auto;padding:8px 28px 50px;color:var(--muted);font-size:12px}
+  .pill{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+  .pill.refund{background:var(--posbg);color:var(--pos)} .pill.owe{background:var(--negbg);color:var(--neg)}
+  .banner{max-width:1080px;margin:0 auto}
+  .banner .b{background:#eef2fb;border:1px solid #d4ddf5;border-radius:12px;padding:10px 14px;font-size:13px;color:#42506b;margin:0 28px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Why did my refund change? - Year-over-Year Tax Insights</h1>
+  <div class="sub">An AI agent reads a customer's filed returns and explains, in plain language, exactly what moved
+   their refund or balance due year over year - every factor quantified, summing to the filed result.</div>
+</header>
+<div class="banner"><div class="b">Illustrative, pseudonymized examples generated from SYNTHETIC data for demonstration. Not real customer returns.</div></div>
+<div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div id="panels"></div>
+</div>
+<footer>Tax YoY Insight Agent - prototype - explains year-over-year refund/balance-due changes from filed tax data + IRS inflation adjustments.</footer>
+<script id="data" type="application/json">[{"letter": "A", "title": "New baby -&gt; Child Tax Credit", "blurb": "A growing family whose new dependent unlocked the Child Tax Credit.", "headline": "You went from a refund of $3,600 in 2024 to a refund of $7,000 in 2025. The biggest reason: you qualified for more tax credits.", "o24": {"amount": 3600.0, "label": "refund"}, "o25": {"amount": 7000.0, "label": "refund"}, "change": 3400.0, "life": {"added_dependents": 1}, "filing": {"2024": "MarriedFilingJointly", "2025": "MarriedFilingJointly", "changed": false}, "income": {"total": {"2024": 98000.0, "2025": 101500.0, "change": 3500.0}, "taxable": {"2024": 68800.0, "2025": 71500.0, "change": 2700.0}}, "deduction": {"2024": "standard", "2025": "standard", "2024_amount": 29200, "2025_amount": 30000, "explanation": "You took the standard deduction both years. Because you changed nothing here, this part was simple \u2014 and the standard amount even rose from $29,200 to $30,000 with inflation, a small automatic tax break."}, "credits": {"2024": {}, "2025": {"Child Tax Credit": 2000}, "explanation": "Credits on your 2025 return: Child Tax Credit ($2,000). Newly claimed this year: Child Tax Credit (the Child Tax Credit reflects adding 1 dependent(s))."}, "factors": [{"what_happened": "You qualified for more tax credits", "detail": "Your total credits went from $0 to $2,000. Credits reduce your tax dollar-for-dollar, so gaining them boosts your refund. This lines up with adding 1 dependent(s), which can unlock the Child Tax Credit and related credits.", "impact_on_refund": 2000}, {"what_happened": "A few smaller tax details rounded out the rest", "detail": "This covers items like the QBI deduction for business income, the alternative minimum tax, exact IRS worksheet rounding, and the way deductions interact \u2014 each small on its own.", "impact_on_refund": 1711}, {"what_happened": "Your regular income went up, so you owed more income tax", "detail": "Your taxable income rose from $68,800 to $71,500. That changed the income tax figured on the regular brackets by $311 (your top bracket in 2025 is 12%). The IRS also widened the brackets ~2.7% for inflation, which slightly softens any increase.", "impact_on_refund": -311}], "mechanics": {"2024": {"ordinary_income_tax": 7792, "capital_gains_tax": 0, "self_employment_tax": 0, "additional_medicare_tax": 0, "niit": 0, "other_taxes": 0, "modeled_total": 7792, "_marginal_rate": 0.12, "_pref_income": 0}, "2025": {"ordinary_income_tax": 8103, "capital_gains_tax": 0, "self_employment_tax": 0, "additional_medicare_tax": 0, "niit": 0, "other_taxes": 0, "modeled_total": 8103, "_marginal_rate": 0.12, "_pref_income": 0}, "total_tax": {"2024": 7800.0, "2025": 4400.0, "change": -3400.0}}, "law": ["The standard deduction for MarriedFilingJointly rose from $29,200 to $30,000 (inflation).", "All federal tax brackets widened about 2.7% for inflation from 2024 to 2025, which slightly lowers tax on the same income.", "The high-earner surtaxes \u2014 the 0.9% Additional Medicare Tax and the 3.8% Net Investment Income Tax \u2014 kick in at $200,000 (single) / $250,000 (joint). These limits are fixed by law and do NOT rise with inflation, so rising income can newly trigger them."]}, {"letter": "B", "title": "Big investment year", "blurb": "An investor with a jump in capital gains - and the high-earner surtaxes.", "headline": "You went from owing $6,500 in 2024 to owing $28,000 in 2025. The biggest reason: you realized more in capital gains (investment profits).", "o24": {"amount": -6500.0, "label": "owe"}, "o25": {"amount": -28000.0, "label": "owe"}, "change": -21500.0, "life": {}, "filing": {"2024": "Single", "2025": "Single", "changed": false}, "income": {"total": {"2024": 150000.0, "2025": 250000.0, "change": 100000.0}, "taxable": {"2024": 135000.0, "2025": 235000.0, "change": 100000.0}}, "deduction": {"2024": "standard", "2025": "standard", "2024_amount": 14600, "2025_amount": 15000, "explanation": "You took the standard deduction both years. Because you changed nothing here, this part was simple \u2014 and the standard amount even rose from $14,600 to $15,000 with inflation, a small automatic tax break."}, "credits": {"2024": {}, "2025": {}, "explanation": "You didn't claim any tax credits in either year."}, "factors": [{"what_happened": "You realized more in capital gains (investment profits)", "detail": "Your capital gains went from $35,000 to $120,000. Long-term gains are taxed at lower rates (0%, 15%, or 20%) than regular income, but more gains still means more tax \u2014 about $12,750 more here.", "impact_on_refund": -12750}, {"what_happened": "Part of your capital gains were likely short-term, taxed at higher regular rates", "detail": "Short-term gains (assets held a year or less) are taxed at your regular income rates, not the lower long-term capital-gains rates. This data source doesn't show the short-term vs. long-term split, but a difference of about $8,306 between our estimate and your filed tax points to a meaningful short-term component. Your full return (Schedule D) has the exact breakdown.", "impact_on_refund": -8306}, {"what_happened": "You had more tax withheld from your pay", "detail": "Your paycheck (and other) withholding went from $18,550 to $23,400. Withholding is money you prepay toward your tax bill, so paying in more enlarges your refund.", "impact_on_refund": 4850}, {"what_happened": "Your regular income went up, so you owed more income tax", "detail": "Your taxable income rose from $135,000 to $235,000. That changed the income tax figured on the regular brackets by $3,394 (your top bracket in 2025 is 24%). The IRS also widened the brackets ~2.7% for inflation, which slightly softens any increase.", "impact_on_refund": -3394}, {"what_happened": "Your investment income became subject to the 3.8% net investment income tax", "detail": "The Net Investment Income Tax adds 3.8% on investment income once your total income passes $200,000 (single) / $250,000 (joint) \u2014 another fixed, non-inflation-adjusted line. It changed your tax by $1,900.", "impact_on_refund": -1900}], "mechanics": {"2024": {"ordinary_income_tax": 17053, "capital_gains_tax": 5250, "self_employment_tax": 0, "additional_medicare_tax": 0, "niit": 0, "other_taxes": 0, "modeled_total": 22303, "_marginal_rate": 0.22, "_pref_income": 35000}, "2025": {"ordinary_income_tax": 20447, "capital_gains_tax": 18000, "self_employment_tax": 0, "additional_medicare_tax": 0, "niit": 1900, "other_taxes": 0, "modeled_total": 40347, "_marginal_rate": 0.24, "_pref_income": 120000}, "total_tax": {"2024": 25050.0, "2025": 51400.0, "change": 26350.0}}, "law": ["The standard deduction for Single rose from $14,600 to $15,000 (inflation).", "All federal tax brackets widened about 2.7% for inflation from 2024 to 2025, which slightly lowers tax on the same income.", "The high-earner surtaxes \u2014 the 0.9% Additional Medicare Tax and the 3.8% Net Investment Income Tax \u2014 kick in at $200,000 (single) / $250,000 (joint). These limits are fixed by law and do NOT rise with inflation, so rising income can newly trigger them."]}, {"letter": "C", "title": "Self-employment wind-down", "blurb": "A self-employed filer whose business income (and SE tax) fell.", "headline": "You went from owing $9,800 in 2024 to a refund of $1,500 in 2025. The biggest reason: your self-employment income fell, lowering your self-employment tax.", "o24": {"amount": -9800.0, "label": "owe"}, "o25": {"amount": 1500.0, "label": "refund"}, "change": 11300.0, "life": {}, "filing": {"2024": "Single", "2025": "Single", "changed": false}, "income": {"total": {"2024": 120000.0, "2025": 82000.0, "change": -38000.0}, "taxable": {"2024": 100400.0, "2025": 66600.0, "change": -33800.0}}, "deduction": {"2024": "standard", "2025": "standard", "2024_amount": 14600, "2025_amount": 15000, "explanation": "You took the standard deduction both years. Because you changed nothing here, this part was simple \u2014 and the standard amount even rose from $14,600 to $15,000 with inflation, a small automatic tax break."}, "credits": {"2024": {}, "2025": {"Retirement Savings (Saver's) Credit": 200}, "explanation": "Credits on your 2025 return: Retirement Savings (Saver's) Credit ($200). Newly claimed this year: Retirement Savings (Saver's) Credit."}, "factors": [{"what_happened": "Your self-employment income fell, lowering your self-employment tax", "detail": "Self-employment tax (Social Security + Medicare on self-employment earnings) went from $12,800 to $3,300. This is separate from income tax and applies to net self-employment profit.", "impact_on_refund": 9500}, {"what_happened": "Your regular income went down, so you owed less income tax", "detail": "Your taxable income fell from $100,400 to $66,600. That changed the income tax figured on the regular brackets by $7,575 (your top bracket in 2025 is 22%). The IRS also widened the brackets ~2.7% for inflation, which slightly softens any increase.", "impact_on_refund": 7575}, {"what_happened": "You had less tax withheld from your pay", "detail": "Your paycheck (and other) withholding went from $20,600 to $14,500. Withholding is money you prepay toward your tax bill, so paying in less shrinks your refund.", "impact_on_refund": -6100}, {"what_happened": "You qualified for more tax credits", "detail": "Your total credits went from $0 to $200. Credits reduce your tax dollar-for-dollar, so gaining them boosts your refund.", "impact_on_refund": 200}, {"what_happened": "A few smaller tax details rounded out the rest", "detail": "This covers items like the QBI deduction for business income, the alternative minimum tax, exact IRS worksheet rounding, and the way deductions interact \u2014 each small on its own.", "impact_on_refund": 125}], "mechanics": {"2024": {"ordinary_income_tax": 17141, "capital_gains_tax": 0, "self_employment_tax": 12800, "additional_medicare_tax": 0, "niit": 0, "other_taxes": 0, "modeled_total": 29941, "_marginal_rate": 0.22, "_pref_income": 0}, "2025": {"ordinary_income_tax": 9566, "capital_gains_tax": 0, "self_employment_tax": 3300, "additional_medicare_tax": 0, "niit": 0, "other_taxes": 0, "modeled_total": 12866, "_marginal_rate": 0.22, "_pref_income": 0}, "total_tax": {"2024": 30400.0, "2025": 13000.0, "change": -17400.0}}, "law": ["The standard deduction for Single rose from $14,600 to $15,000 (inflation).", "All federal tax brackets widened about 2.7% for inflation from 2024 to 2025, which slightly lowers tax on the same income.", "The high-earner surtaxes \u2014 the 0.9% Additional Medicare Tax and the 3.8% Net Investment Income Tax \u2014 kick in at $200,000 (single) / $250,000 (joint). These limits are fixed by law and do NOT rise with inflation, so rising income can newly trigger them."]}]</script>
+<script>
+// Data is trusted, build-time JSON parsed here. No runtime user input is
+// rendered; string values were HTML-escaped at build time (see esc() in build_html.py).
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const m = x => (x<0?'-$':'$') + Math.abs(Math.round(x)).toLocaleString();
+
+function outcomePill(o){
+  const cls = o.label==='refund'?'refund':'owe';
+  const txt = o.label==='refund'?'Refund':'Owed';
+  return '<span class="pill '+cls+'">'+txt+'</span>';
+}
+function factorRow(f, i, maxAbs){
+  const pos = f.impact_on_refund >= 0;
+  const w = Math.max(4, Math.round(Math.abs(f.impact_on_refund)/maxAbs*100));
+  return '<div class="factor"><div class="rank">'+(i+1)+'</div>'+
+    '<div class="body"><p class="wh">'+f.what_happened+'</p>'+
+    '<p class="dt">'+f.detail+'</p>'+
+    '<div class="bar"><span style="width:'+w+'%;background:'+(pos?'var(--pos)':'var(--neg)')+'"></span></div></div>'+
+    '<div class="impact '+(pos?'pos':'neg')+'">'+(pos?'+':'−')+m(Math.abs(f.impact_on_refund))+
+    '<span class="lab">'+(pos?'helped':'reduced')+' refund</span></div></div>';
+}
+function mechRows(mech){
+  const rows = [
+    ['Income tax (regular brackets)','ordinary_income_tax'],
+    ['Capital gains tax','capital_gains_tax'],
+    ['Self-employment tax','self_employment_tax'],
+    ['Additional Medicare Tax','additional_medicare_tax'],
+    ['Net Investment Income Tax','niit'],
+    ['Other taxes','other_taxes'],
+  ];
+  let out='';
+  for(const r of rows){
+    const a=mech['2024'][r[1]]||0, b=mech['2025'][r[1]]||0;
+    if(a||b) out+='<tr><td>'+r[0]+'</td><td class="num">'+m(a)+'</td><td class="num">'+m(b)+'</td></tr>';
+  }
+  const t=mech.total_tax;
+  out+='<tr class="tot"><td>Total tax (as filed)</td><td class="num">'+m(t['2024'])+'</td><td class="num">'+m(t['2025'])+'</td></tr>';
+  return out;
+}
+function creditChips(cr){
+  const c=cr['2025'];
+  if(!c || !Object.keys(c).length) return '<span class="dt" style="color:var(--muted)">No credits claimed in 2025.</span>';
+  return Object.keys(c).map(k=>'<span class="chip">'+k+': '+m(c[k])+'</span>').join('');
+}
+function panel(d, idx){
+  const maxAbs = Math.max.apply(null, d.factors.map(f=>Math.abs(f.impact_on_refund)).concat([1]));
+  const lifeBits=[];
+  if(d.life.added_dependents) lifeBits.push('added <b>'+d.life.added_dependents+' dependent(s)</b>');
+  if(d.life.lost_dependents) lifeBits.push('<b>'+d.life.lost_dependents+' fewer dependent(s)</b>');
+  if(d.life.filing_status_change) lifeBits.push('filing status changed (<b>'+d.life.filing_status_change+'</b>)');
+  const lifeHtml = lifeBits.length ? '<div class="life">&#128270; <b>Life changes we noticed:</b> '+lifeBits.join(', and ')+'.</div>':'';
+  const chg=d.change, pos=chg>=0;
+  return '<div class="panel'+(idx===0?' active':'')+'" id="panel-'+idx+'">'+
+    '<div class="card"><p class="hl">'+d.headline+'</p>'+
+      '<div class="hero"><div class="yo">'+
+        '<div class="box"><div class="yr">2024 '+outcomePill(d.o24)+'</div><div class="amt">'+m(Math.abs(d.o24.amount))+'</div></div>'+
+        '<div class="arrow">&rarr;</div>'+
+        '<div class="box"><div class="yr">2025 '+outcomePill(d.o25)+'</div><div class="amt">'+m(Math.abs(d.o25.amount))+'</div></div>'+
+      '</div>'+
+      '<div style="margin-left:auto;text-align:right"><div class="sec-title" style="margin:0 0 2px">Net change</div>'+
+        '<div class="bigswing '+(pos?'pos':'neg')+'">'+(pos?'+':'−')+m(Math.abs(chg))+'</div></div>'+
+      '</div>'+lifeHtml+'</div>'+
+    '<div class="card"><p class="sec-title">What happened - biggest to smallest</p>'+
+      d.factors.map((f,i)=>factorRow(f,i,maxAbs)).join('')+
+      '<div class="total"><span>Net change in your bottom line</span><span class="'+(pos?'pos':'neg')+'">'+(pos?'+':'−')+m(Math.abs(chg))+'</span></div>'+
+      '<div class="note">These factors sum exactly to the filed result.</div></div>'+
+    '<div class="grid2">'+
+      '<div class="card"><p class="sec-title">Income</p><table>'+
+        '<tr><td>Total income</td><td class="num">'+m(d.income.total['2024'])+'</td><td class="num">'+m(d.income.total['2025'])+'</td></tr>'+
+        '<tr><td>Taxable income</td><td class="num">'+m(d.income.taxable['2024'])+'</td><td class="num">'+m(d.income.taxable['2025'])+'</td></tr>'+
+        '</table><p class="sec-title" style="margin-top:18px">Deduction</p><p class="dt">'+d.deduction.explanation+'</p></div>'+
+      '<div class="card"><p class="sec-title">Credits applied (2025)</p><div>'+creditChips(d.credits)+'</div>'+
+        '<p class="dt" style="margin-top:10px">'+d.credits.explanation+'</p></div>'+
+    '</div>'+
+    '<div class="card"><p class="sec-title">How your tax is built</p>'+
+      '<table><thead><tr><th>Tax piece</th><th class="num">2024</th><th class="num">2025</th></tr></thead>'+
+      '<tbody>'+mechRows(d.mechanics)+'</tbody></table>'+
+      '<div class="note">These pieces reconstruct the tax to explain it; small differences from the filed total come from the QBI deduction, AMT, and IRS worksheet rounding.</div></div>'+
+    '<div class="card"><p class="sec-title">Tax-law context (2024 to 2025)</p>'+
+      '<ul class="law">'+d.law.map(n=>'<li>'+n+'</li>').join('')+'</ul></div>'+
+  '</div>';
+}
+const tabs=document.getElementById('tabs'), panels=document.getElementById('panels');
+DATA.forEach(function(d,i){
+  const chg=d.change, pos=chg>=0;
+  const t=document.createElement('div');
+  t.className='tab'+(i===0?' active':'');
+  t.innerHTML='<span class="lt">'+d.letter+'</span><div class="tt">'+d.title+'</div>'+
+    '<div class="sw '+(pos?'pos':'neg')+'">'+(pos?'+':'−')+m(Math.abs(chg))+'</div>';
+  t.onclick=function(){
+    var ts=document.querySelectorAll('.tab'); for(var j=0;j<ts.length;j++) ts[j].classList.remove('active');
+    var ps=document.querySelectorAll('.panel'); for(var k=0;k<ps.length;k++) ps[k].classList.remove('active');
+    t.classList.add('active');
+    document.getElementById('panel-'+i).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+  tabs.appendChild(t);
+});
+panels.innerHTML=DATA.map(function(d,i){return panel(d,i);}).join('');
+</script>
+</body>
+</html>

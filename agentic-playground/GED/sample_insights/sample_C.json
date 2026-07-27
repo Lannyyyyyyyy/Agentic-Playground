@@ -1,0 +1,55 @@
+{
+  "_synthetic": "Fabricated demonstration data. Not a real customer.",
+  "headline": "You went from owing $9,800 in 2024 to a refund of $1,500 in 2025. The biggest reason: your self-employment income fell, lowering your self-employment tax.",
+  "outcome": {
+    "2024": { "amount": -9800, "label": "owe" },
+    "2025": { "amount": 1500, "label": "refund" },
+    "change": 11300
+  },
+  "life_events": {},
+  "filing_status": { "2024": "Single", "2025": "Single", "changed": false },
+  "income": {
+    "total": { "2024": 120000, "2025": 82000, "change": -38000 },
+    "taxable": { "2024": 100400, "2025": 66600, "change": -33800 }
+  },
+  "deduction": {
+    "2024": "standard", "2025": "standard", "2024_amount": 14600, "2025_amount": 15000,
+    "explanation": "You took the standard deduction both years - it rose from $14,600 to $15,000 with inflation."
+  },
+  "credits_applied": {
+    "2024": {}, "2025": { "Retirement Savings (Saver's) Credit": 200 },
+    "explanation": "Credits on your 2025 return: Retirement Savings (Saver's) Credit ($200). Newly claimed this year: Retirement Savings (Saver's) Credit - your lower income brought you under the eligibility limit."
+  },
+  "what_changed": {
+    "factors": [
+      { "what_happened": "Your self-employment income fell, lowering your self-employment tax",
+        "detail": "Self-employment tax (Social Security + Medicare on self-employment earnings) went from $12,800 to $3,300. This is separate from income tax and applies to net self-employment profit.",
+        "impact_on_refund": 9500 },
+      { "what_happened": "Your regular income went down, so you owed less income tax",
+        "detail": "Your taxable income fell from $100,400 to $66,600, lowering income tax by about $4,200 (your top bracket dropped from 24% to 22%).",
+        "impact_on_refund": 4200 },
+      { "what_happened": "You had less tax withheld from your pay",
+        "detail": "With lower earnings, withholding fell from $7,000 to $4,500, which works against your refund.",
+        "impact_on_refund": -2500 },
+      { "what_happened": "You qualified for the Saver's Credit",
+        "detail": "Your lower income brought you under the eligibility limit for the Retirement Savings Contributions Credit ($200).",
+        "impact_on_refund": 200 },
+      { "what_happened": "A few smaller tax details rounded out the rest",
+        "detail": "Items like the deductible half of self-employment tax and IRS worksheet rounding.",
+        "impact_on_refund": -100 }
+    ],
+    "actual_refund_change": 11300,
+    "sums_to_actual": true
+  },
+  "tax_mechanics": {
+    "2024": { "ordinary_income_tax": 17600, "capital_gains_tax": 0, "self_employment_tax": 12800, "additional_medicare_tax": 0, "niit": 0, "other_taxes": 0 },
+    "2025": { "ordinary_income_tax": 9700, "capital_gains_tax": 0, "self_employment_tax": 3300, "additional_medicare_tax": 0, "niit": 0, "other_taxes": 0 },
+    "total_tax": { "2024": 30400, "2025": 13000, "change": -17400 }
+  },
+  "law_context": [
+    "The standard deduction for Single rose from $14,600 to $15,000 (inflation).",
+    "All federal tax brackets widened about 2.7% for inflation from 2024 to 2025.",
+    "Self-employment tax is 15.3% on net self-employment earnings (up to the Social Security wage base), separate from income tax - so a drop in business profit lowers it directly.",
+    "The Saver's Credit is available only below set income limits, so lower income can newly qualify you."
+  ]
+}

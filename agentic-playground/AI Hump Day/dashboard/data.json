@@ -1,9 +1,8 @@
 {
-  "_sanitized": "Data payload removed for public clone (2026-07-26 refresh). Schema preserved below.",
+  "_sanitized": "Data payload removed for public clone (2026-08-05 refresh). Schema preserved below.",
   "top_level_keys": [
     "session",
     "nextSessionDate",
-    "coHost",
     "signupLink",
     "agenda",
     "meme",
@@ -11,6 +10,6 @@
     "spotlight",
     "helpRequests",
     "tickerHeadlines",
-    "noShareoutNote"
+    "shareout"
   ]
 }

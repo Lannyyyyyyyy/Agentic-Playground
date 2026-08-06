@@ -48,7 +48,7 @@ python3 scripts/manage_signups.py next
 # Claim a slot for a presenter
 python3 scripts/manage_signups.py claim 2026-05-20 \
   --presenter "<REDACTED>" \
-  --ldap janani \
+  --ldap jdoe \
   --topic "Concierge launch retro" \
   --role "Director · CGCS CX Analytics"
 

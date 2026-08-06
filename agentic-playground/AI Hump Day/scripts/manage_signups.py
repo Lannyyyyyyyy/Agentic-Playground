@@ -19,7 +19,7 @@ Subcommands:
 Examples:
   python3 scripts/manage_signups.py list
   python3 scripts/manage_signups.py claim 2026-05-20 \\
-      --presenter "<REDACTED>" --ldap janani --topic "Concierge launch retro" \\
+      --presenter "<REDACTED>" --ldap jdoe --topic "Concierge launch retro" \\
       --role "Director · CGCS CX Analytics"
   python3 scripts/manage_signups.py claim 2 \\
       --presenter "<REDACTED>" --ldap rchen --topic "(joining <REDACTED>)" --role "Manager 2, DS"
